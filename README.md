@@ -1,87 +1,170 @@
-# Tesla Stock Market Performance Analysis
+# 🚗 Tesla Stock Market Performance Analysis
 
-An unsupervised machine learning project exploring 12 years of Tesla (TSLA) daily stock-market behaviour using exploratory data analysis, statistical testing, and clustering.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/Machine_Learning-Unsupervised-8A2BE2?style=for-the-badge" alt="Unsupervised ML"/>
+  <img src="https://img.shields.io/badge/Domain-Stock_Market-CC0000?style=for-the-badge" alt="Stock market"/>
+  <img src="https://img.shields.io/badge/Status-Completed-2EA44F?style=for-the-badge" alt="Completed"/>
+</p>
 
-## Project overview
-
-This project analyses **3,077 daily trading sessions** from **30 June 2010 to 19 September 2022**. Engineered price-behaviour and trading-activity features are used to group trading days into interpretable market conditions.
-
-The goal is to distinguish relatively stable sessions from high-volatility rallies, sell-offs, and unusual trading behaviour—not to generate a direct buy/sell signal.
-
-## Objectives
-
-1. Understand and clean the daily OHLCV data.
-2. Engineer price-behaviour and volume features.
-3. Explore long-term trends, returns, volatility, and trading activity.
-4. Segment trading days using K-Means, Gaussian Mixture Models (GMM), and DBSCAN.
-5. Evaluate cluster quality and test whether groups differ statistically.
-6. Translate the analysis into risk-focused observations and recommendations.
-
-## Dataset
-
-The project uses daily Tesla stock data with the fields Date, Open, High, Low, Close, Adjusted Close, and Volume. The presentation identifies 3,077 sessions covering 30 June 2010–19 September 2022. The original course-provided dataset is referenced as `Tesla_data.csv`.
-
-## Methodology
-
-### Data preparation and feature engineering
-- Parse dates and sort observations chronologically.
-- Check OHLC consistency.
-- Engineer relative price and activity features, including daily returns, intraday change, price range, and log volume.
-- Standardize selected relative features before clustering.
-
-Relative features help prevent changes in Tesla's nominal share price over time from dominating the clustering.
-
-### Exploratory data analysis
-Examine long-term price movement, distributions, returns, volume, volatility, rolling statistics, and time-series behaviour.
-
-### Unsupervised learning
-- **K-Means:** evaluated across multiple cluster counts; the presentation reports a four-cluster solution with a silhouette score of **0.3508**.
-- **Gaussian Mixture Model:** provides probabilistic cluster membership; the four-component solution reports a silhouette score of **0.3088**.
-- **DBSCAN:** used to identify dense groups and irregular/outlier sessions.
-
-### Evaluation and statistical testing
-The project uses silhouette analysis, GMM AIC/BIC, cluster profiling, and statistical tests including ANOVA, Kruskal-Wallis, Levene, and Tukey comparisons.
-
-## Selected results
-
-The four-cluster K-Means interpretation in the presentation is:
-
-| Market condition | Trading days | Share of days | Median daily return |
-|---|---:|---:|---:|
-| Stable / normal days | 1,718 | 56% | +0.14% |
-| Low-volume early era | 590 | 19% | +0.05% |
-| High-volatility sell-off | 386 | 13% | -4.38% |
-| High-volatility rally | 382 | 12% | +4.81% |
-
-Additional observations reported in the presentation:
-- Tesla rose from **$1.59** at its June 2010 IPO to **$309.07** in September 2022, approximately **195×** growth.
-- The reported maximum drawdown was **60.6%**, with the trough on 18 March 2020.
-- The all-time high in the analysed period was **$409.97** on 4 November 2021.
-- The four K-Means clusters have moderate separation; market states overlap rather than forming perfectly distinct groups.
-- The sell-off and rally groups are similar in frequency, so the clusters should be interpreted as market-risk regimes, not trading signals.
-
-## Tools and libraries
-
-Python, Jupyter Notebook, pandas, NumPy, scikit-learn, statsmodels, SciPy, Matplotlib, and Seaborn.
-
-## Repository contents
-
-- `Tesla_Stock_Clustering_Analysis.ipynb` — Jupyter notebook containing the analysis and clustering workflow.
-- `Tesla_Stock_Analysis_Report.docx` — written project report.
-- `Tesla_Stock_Analysis_ppt.pptx` — project presentation.
-
-## How to explore
-
-1. Open the Jupyter notebook in JupyterLab, Jupyter Notebook, or Google Colab.
-2. Install the required Python libraries.
-3. Place the source dataset (`Tesla_data.csv`) in the location expected by the notebook, or update the notebook's data path.
-4. Run the notebook cells in order.
-
-## Important note
-
-This is a historical, educational analysis of market behaviour. Clustering is unsupervised and does not establish predictive accuracy or provide financial advice. Past market patterns do not guarantee future performance.
+<p align="center">
+  <b>Exploring 12 years of Tesla stock behaviour through EDA, feature engineering, statistical testing, and unsupervised clustering.</b>
+</p>
 
 ---
 
-**Author:** Shubham Prasad Kuiri  
-**Project:** Unsupervised Machine Learning — Tesla Stock Market Performance Analysis
+## 📌 Project Overview
+
+This project analyses Tesla (TSLA) historical daily stock data from **30 June 2010 to 19 September 2022**, covering **3,077 trading sessions**. The objective is to identify distinct market-behaviour regimes and understand how price movements, volatility, and trading activity vary across those regimes.
+
+The analysis applies **K-Means, Gaussian Mixture Models (GMM), and DBSCAN** to engineered market features, then profiles the resulting groups and evaluates whether they differ statistically.
+
+### 🖼️ Project Overview
+
+<p align="center">
+  <img src="assets/TSA_overview.webp" alt="Tesla Stock Market Performance Analysis — project overview" width="100%"/>
+</p>
+
+---
+
+## 🎯 Objectives
+
+- 🧹 Clean and validate historical daily OHLCV data.
+- 🛠️ Engineer price-behaviour, return, volatility, and volume features.
+- 📊 Explore long-term price trends and market activity.
+- 🧩 Segment trading sessions using K-Means, GMM, and DBSCAN.
+- 🧪 Evaluate cluster quality and test differences between market regimes.
+- 💡 Translate analytical results into risk-focused business observations.
+
+## 🗂️ Dataset
+
+The dataset contains daily Tesla stock-market observations with the following fields:
+
+| Column | Description |
+|---|---|
+| Date | Trading date |
+| Open | Opening price |
+| High | Highest price during the session |
+| Low | Lowest price during the session |
+| Close | Closing price |
+| Adj Close | Adjusted closing price |
+| Volume | Number of shares traded |
+
+- **Period:** 30 June 2010 – 19 September 2022
+- **Observations:** 3,077 trading sessions
+- **Source file referenced in the notebook:** `Tesla_data.csv`
+
+## ⚙️ Workflow & Methodology
+
+| Stage | What was done |
+|---|---|
+| 1. Data preparation | Date parsing, chronological sorting, data checks, and cleaning |
+| 2. Feature engineering | Derived return, price-range, intraday behaviour, and volume features |
+| 3. Exploratory analysis | Price trends, distributions, volatility, returns, and trading volume |
+| 4. Feature scaling | Standardization of selected features for clustering |
+| 5. Clustering | K-Means, Gaussian Mixture Model, and DBSCAN |
+| 6. Evaluation | Silhouette analysis, AIC/BIC, cluster profiling, and statistical tests |
+| 7. Interpretation | Market-regime descriptions and risk-focused recommendations |
+
+### 🤖 Machine Learning Algorithms
+
+- **K-Means Clustering** — groups trading sessions into four interpretable market-behaviour clusters.
+- **Gaussian Mixture Model (GMM)** — models probabilistic membership across market regimes.
+- **DBSCAN** — explores dense groups and identifies observations that do not fit dense regions.
+
+### 🧪 Statistical Analysis
+
+The project includes cluster comparisons and statistical testing using methods reported in the analysis, including **ANOVA, Kruskal–Wallis, Levene’s test, and Tukey comparisons**.
+
+---
+
+## 📈 Key Results & Insights
+
+### K-Means: Four market regimes
+
+| Market regime | Trading days | Share | Median daily return |
+|---|---:|---:|---:|
+| 🟢 Stable / normal days | 1,718 | 56% | +0.14% |
+| 🔵 Low-volume early era | 590 | 19% | +0.05% |
+| 🔴 High-volatility sell-off | 386 | 13% | -4.38% |
+| 🟣 High-volatility rally | 382 | 12% | +4.81% |
+
+### 📍 Historical market highlights
+
+| Metric | Result |
+|---|---:|
+| IPO price referenced in the presentation | $1.59 |
+| September 2022 price referenced in the presentation | $309.07 |
+| Approximate growth over the period | 195× |
+| Analysed-period all-time high | $409.97 (4 Nov 2021) |
+| Reported maximum drawdown | 60.6% |
+| Drawdown trough | 18 Mar 2020 |
+| K-Means silhouette score (4 clusters) | 0.3508 |
+| GMM silhouette score (4 components) | 0.3088 |
+
+### 💡 What the results suggest
+
+- Most trading sessions were assigned to the stable/normal regime.
+- High-volatility rally and sell-off regimes represent similar proportions of the observations.
+- Cluster separation is moderate, indicating that market behaviours overlap rather than forming perfectly distinct groups.
+- The clusters are useful for describing historical market regimes and risk patterns; they should **not** be treated as direct buy/sell signals.
+
+---
+
+## 🧰 Tools & Technologies
+
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white" alt="Jupyter"/>
+  <img src="https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white" alt="Pandas"/>
+  <img src="https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white" alt="NumPy"/>
+  <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white" alt="Scikit-learn"/>
+  <img src="https://img.shields.io/badge/SciPy-8CAAE6?style=flat-square&logo=scipy&logoColor=white" alt="SciPy"/>
+  <img src="https://img.shields.io/badge/Matplotlib-11557C?style=flat-square" alt="Matplotlib"/>
+  <img src="https://img.shields.io/badge/Seaborn-4C72B0?style=flat-square" alt="Seaborn"/>
+</p>
+
+**Libraries:** pandas, NumPy, Matplotlib, Seaborn, scikit-learn, SciPy, and statsmodels.
+
+## 📁 Repository Structure
+
+```
+Tesla-Stock-Market-Performance-Analysis/
+│
+├── Tesla_Stock_Clustering_Analysis.ipynb
+├── Tesla_Stock_Analysis_Report.docx
+├── Tesla_Stock_Analysis_ppt.pptx
+├── assets/
+│   └── TSA_overview.webp
+└── README.md
+```
+
+## 🚀 How to Run the Notebook
+
+1. Clone or download this repository.
+2. Open `Tesla_Stock_Clustering_Analysis.ipynb` in Jupyter Notebook, JupyterLab, or Google Colab.
+3. Install the required libraries if they are not already available:
+
+   ```bash
+   pip install pandas numpy matplotlib seaborn scikit-learn scipy statsmodels
+   ```
+
+4. Make sure the source dataset `Tesla_data.csv` is available at the path expected by the notebook. Update the path if necessary.
+5. Run the notebook cells in sequence.
+
+## 📚 Project Deliverables
+
+- 📓 **Python Notebook:** data preparation, EDA, feature engineering, clustering, and evaluation.
+- 📄 **Project Report:** written documentation of the analysis and findings.
+- 📊 **Presentation:** visual summary of the project, methodology, and results.
+
+## ⚠️ Disclaimer
+
+This is a historical and educational data-analysis project. Unsupervised clustering describes patterns in the analysed data; it does not establish predictive accuracy, guarantee future performance, or constitute investment advice.
+
+---
+
+<p align="center">
+  <b>Created by Shubham Prasad Kuiri</b><br/>
+  <sub>Data Analytics • Python • Exploratory Data Analysis • Unsupervised Machine Learning</sub>
+</p>
