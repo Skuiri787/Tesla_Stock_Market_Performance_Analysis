@@ -19,11 +19,9 @@ This project analyses Tesla (TSLA) historical daily stock data from **30 June 20
 
 The analysis applies **K-Means, Gaussian Mixture Models (GMM), and DBSCAN** to engineered market features, then profiles the resulting groups and evaluates whether they differ statistically.
 
-### 🖼️ Project Overview
+### 🖼️ Project Preview
 
-<p align="center">
-  <img src="assets/TSA_overview.webp" alt="Tesla Stock Market Performance Analysis — project overview" width="100%"/>
-</p>
+![Project Preview](TSA_overview.png)
 
 ---
 
@@ -152,7 +150,7 @@ Tesla-Stock-Market-Performance-Analysis/
 4. Make sure the source dataset `Tesla_data.csv` is available at the path expected by the notebook. Update the path if necessary.
 5. Run the notebook cells in sequence.
 
-## 📚 Project Deliverables
+## 📚 Project Deliverables 
 
 - 📓 **Python Notebook:** data preparation, EDA, feature engineering, clustering, and evaluation.
 - 📄 **Project Report:** written documentation of the analysis and findings.
