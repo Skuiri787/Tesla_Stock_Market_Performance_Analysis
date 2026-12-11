@@ -124,19 +124,6 @@ The project includes cluster comparisons and statistical testing using methods r
 
 **Libraries:** pandas, NumPy, Matplotlib, Seaborn, scikit-learn, SciPy, and statsmodels.
 
-## 📁 Repository Structure
-
-```
-Tesla-Stock-Market-Performance-Analysis/
-│
-├── Tesla_Stock_Clustering_Analysis.ipynb
-├── Tesla_Stock_Analysis_Report.docx
-├── Tesla_Stock_Analysis_ppt.pptx
-├── assets/
-│   └── TSA_overview.webp
-└── README.md
-```
-
 ## 🚀 How to Run the Notebook
 
 1. Clone or download this repository.
