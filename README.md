@@ -52,6 +52,23 @@ The dataset contains daily Tesla stock-market observations with the following fi
 - **Observations:** 3,077 trading sessions
 - **Source file referenced in the notebook:** `Tesla_data.csv`
 
+
+## 🗂️ Repository Structure
+
+```
+Tesla_Stock_Market_Performance_Analysis/
+│
+├── Dataset/
+│   └── Tesla_data.csv
+│
+├── TSA_overview.png
+├── Tesla_Stock_Clustering_Analysis.ipynb
+├── Tesla_Stock_Analysis_Report.docx
+├── Tesla_Stock_Analysis_ppt.pptx
+├── README.md
+└── LICENSE
+```
+
 ## ⚙️ Workflow & Methodology
 
 | Stage | What was done |
